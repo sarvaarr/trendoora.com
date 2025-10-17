@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-ru="Заказать сайт — Umirzakov Sarvar" data-uz="Sayt buyurtma qilish — Umirzakov Sarvar">Заказать сайт — Umirzakov Sarvar</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .order-container {
+      background: rgba(0, 0, 0, 0.8);
+      border: 3px solid #001f3f;
+      border-radius: 10px;
+      padding: 30px 40px 40px;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      color: #fff;
+      position: relative;
+      text-align: center;
+    }
+
+    .language-switch {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: transparent;
+      border: 2px solid #001f3f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .language-switch:hover {
+      background-color: #001f3f;
+      color: #cce0ff;
+    }
+
+    .back-button {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background-color: transparent;
+      border: 2px solid #001f3f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      background-color: #001f3f;
+      color: #cce0ff;
+    }
+
+    h1 { margin-bottom: 25px; color: #fff; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    label {
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      border: 2px solid #001f3f;
+      border-radius: 6px;
+      font-size: 16px;
+      resize: vertical;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    input::placeholder, textarea::placeholder { color: #ccc; }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #004080;
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    textarea { min-height: 100px; }
+
+    button[type="submit"] {
+      background-color: #001f3f;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button[type="submit"]:hover { background-color: #003366; }
+
+    .error-message {
+      color: #82b1ff;
+      font-size: 14px;
+      margin-top: -15px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .success-message {
+      display: none;
+      font-size: 20px;
+      color: #90caf9;
+      font-weight: 700;
+      padding: 40px 20px;
+      border: 2px solid #001f3f;
+      border-radius: 12px;
+      background-color: rgba(0, 31, 63, 0.3);
+      max-width: 400px;
+      margin: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="order-container">
+    <a href="index.html" class="back-button" aria-label="Назад" data-ru="← Назад" data-uz="← Ortga">← Назад</a>
+    <button class="language-switch" id="langToggle">uzb</button>
+
+    <h1 data-ru="Заказать сайт" data-uz="Sayt buyurtma qilish">Заказать сайт</h1>
+
+    <form id="orderForm" novalidate>
+      <label for="name" data-ru="Ваше имя *" data-uz="Ismingiz *">Ваше имя *</label>
+      <input type="text" id="name" name="name" required placeholder="Введите имя"
+        data-ru-placeholder="Введите имя" data-uz-placeholder="Ismingizni kiriting" />
+      <div class="error-message" id="error-name" data-ru="Пожалуйста, введите ваше имя"
+        data-uz="Iltimos, ismingizni kiriting">Пожалуйста, введите ваше имя</div>
+
+      <label for="email" data-ru="Email *" data-uz="Email *">Email *</label>
+      <input type="email" id="email" name="email" required placeholder="example@mail.com"
+        data-ru-placeholder="example@mail.com" data-uz-placeholder="misol@mail.com" />
+      <div class="error-message" id="error-email" data-ru="Пожалуйста, введите корректный email"
+        data-uz="Iltimos, to‘g‘ri email kiriting">Пожалуйста, введите корректный email</div>
+
+      <label for="phone" data-ru="Телефон *" data-uz="Telefon *">Телефон *</label>
+      <input type="tel" id="phone" name="phone" required placeholder="+7 999 999-99-99"
+        data-ru-placeholder="+7 999 999-99-99" data-uz-placeholder="+998 99 999 99 99" />
+      <div class="error-message" id="error-phone" data-ru="Пожалуйста, введите корректный телефон"
+        data-uz="Iltimos, to‘g‘ri telefon raqam kiriting">Пожалуйста, введите корректный телефон</div>
+
+      <label for="project" data-ru="Описание проекта *" data-uz="Loyiha tavsifi *">Описание проекта *</label>
+      <textarea id="project" name="project" required placeholder="Расскажите о вашем сайте, целях, особенностях..."
+        data-ru-placeholder="Расскажите о вашем сайте, целях, особенностях..."
+        data-uz-placeholder="Saytingiz, maqsadlaringiz va xususiyatlaringiz haqida yozing..."></textarea>
+      <div class="error-message" id="error-project" data-ru="Пожалуйста, опишите ваш проект"
+        data-uz="Iltimos, loyihangizni tavsiflang">Пожалуйста, опишите ваш проект</div>
+
+      <label for="budget" data-ru="Бюджет (примерно) *" data-uz="Byudjet (taxminan) *">Бюджет (примерно) *</label>
+      <input type="text" id="budget" name="budget" required placeholder="Например: 500$ - 1000$"
+        data-ru-placeholder="Например: 500$ - 1000$" data-uz-placeholder="Masalan: 500$ - 1000$" />
+      <div class="error-message" id="error-budget" data-ru="Пожалуйста, укажите бюджет"
+        data-uz="Iltimos, byudjetni kiriting">Пожалуйста, укажите бюджет</div>
+
+      <button type="submit" data-ru="Отправить заявку" data-uz="Arizani yuborish">Отправить заявку</button>
+    </form>
+
+    <div class="success-message" id="successMessage"
+      data-ru="Ваш заказ принят, я скоро свяжусь с вами"
+      data-uz="Buyurtmangiz qabul qilindi, tez orada bog'lanaman">
+      Ваш заказ принят, я скоро свяжусь с вами
+    </div>
+  </div>
+
+  <script>
+    function getUrlParameter(name) {
+      name = name.replace(/[[]/, '\\[').replace(/[\]]/, '\\]');
+      const regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+      const results = regex.exec(location.search);
+      return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    }
+
+    function switchLanguage(lang) {
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-ru]').forEach(el => {
+        el.textContent = lang === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-uz');
+      });
+
+      document.querySelectorAll('input, textarea').forEach(el => {
+        if (lang === 'ru') {
+          if (el.hasAttribute('data-ru-placeholder')) el.placeholder = el.getAttribute('data-ru-placeholder');
+        } else {
+          if (el.hasAttribute('data-uz-placeholder')) el.placeholder = el.getAttribute('data-uz-placeholder');
+        }
+      });
+
+      // Меняем текст на кнопке переключателя
+      document.getElementById('langToggle').textContent = lang === 'ru' ? 'uzb' : 'rus';
+
+      // Обновляем ссылку "Назад"
+      document.querySelector('.back-button').href = 'index.html?lang=' + lang;
+    }
+
+    // Язык из URL или по умолчанию RU
+    let langParam = getUrlParameter('lang') || 'ru';
+    switchLanguage(langParam);
+
+    // Кнопка переключения языка
+    document.getElementById('langToggle').addEventListener('click', () => {
+      langParam = langParam === 'ru' ? 'uz' : 'ru';
+      switchLanguage(langParam);
+    });
+
+    // Валидация формы
+    const form = document.getElementById('orderForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      let isValid = true;
+      document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+
+      if (!form.name.value.trim()) {
+        document.getElementById('error-name').style.display = 'block';
+        isValid = false;
+      }
+      if (!form.email.value.trim() || !form.email.checkValidity()) {
+        document.getElementById('error-email').style.display = 'block';
+        isValid = false;
+      }
+      if (!form.phone.value.trim() || !form.phone.checkValidity()) {
+        document.getElementById('error-phone').style.display = 'block';
+        isValid = false;
+      }
+      if (!form.project.value.trim()) {
+        document.getElementById('error-project').style.display = 'block';
+        isValid = false;
+      }
+      if (!form.budget.value.trim()) {
+        document.getElementById('error-budget').style.display = 'block';
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      form.style.display = 'none';
+      successMessage.style.display = 'block';
+
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+        form.reset();
+        form.style.display = 'flex';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
+<script>
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    let isValid = true;
+    document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+
+    if (!form.name.value.trim()) {
+      document.getElementById('error-name').style.display = 'block';
+      isValid = false;
+    }
+    if (!form.email.value.trim() || !form.email.checkValidity()) {
+      document.getElementById('error-email').style.display = 'block';
+      isValid = false;
+    }
+    if (!form.phone.value.trim() || !form.phone.checkValidity()) {
+      document.getElementById('error-phone').style.display = 'block';
+      isValid = false;
+    }
+    if (!form.project.value.trim()) {
+      document.getElementById('error-project').style.display = 'block';
+      isValid = false;
+    }
+    if (!form.budget.value.trim()) {
+      document.getElementById('error-budget').style.display = 'block';
+      isValid = false;
+    }
+
+    if (!isValid) return;
+
+    const message = `
+<b>🆕 Новый заказ сайта!</b>
+
+👤 Имя: ${form.name.value}
+📧 Email: ${form.email.value}
+📱 Телефон: ${form.phone.value}
+💼 Проект: ${form.project.value}
+💰 Бюджет: ${form.budget.value}
+    `;
+
+    const token = "7132012183:AAHN2sZ1mHZ-AiraBQ9kpgUdrdrb_HzX3eM";
+    const chatId = "5710154204";
+    const url = `https://api.telegram.org/bot${token}/sendMessage`;
+
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: message,
+        parse_mode: "HTML"
+      })
+    })
+    .then(res => {
+      form.style.display = 'none';
+      successMessage.style.display = 'block';
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+        form.reset();
+        form.style.display = 'flex';
+      }, 3000);
+    })
+    .catch(err => {
+      alert("Ошибка при отправке в Telegram: " + err.message);
+    });
+  });
+</script>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рассчитайте стоимость</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('bg.jpg') no-repeat center center/cover;
+      font-family: 'Urbanist', sans-serif;
+      color: white;
+    }
+    .container {
+      background-color: rgba(0, 0, 0, 0.85);
+      max-width: 600px;
+      margin: 80px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+    .title {
+      font-size: 28px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+    select, input[type="checkbox"] {
+      margin-top: 8px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+    }
+    select {
+      background-color: #000;
+      color: #fff;
+      width: 100%;
+    }
+    .option-group {
+      margin-top: 15px;
+    }
+    .option {
+      background-color: #0d1a33;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .option input {
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+    .price {
+      font-size: 22px;
+      margin-top: 25px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .footer-note, .guarantee {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 18px;
+      border-radius: 14px;
+      margin-top: 25px;
+      font-size: 16px;
+      text-align: center;
+    }
+    .back-btn, .lang-switch {
+      position: absolute;
+      top: 20px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background-color: #0d1a33;
+      color: white;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .back-btn {
+      left: 20px;
+    }
+    .lang-switch {
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+  <button class="back-btn" onclick="history.back()">← <span data-lang="ru">Назад</span><span data-lang="uz" style="display:none;">Ortga</span></button>
+  <button class="lang-switch" onclick="switchLanguage()">uzb</button>
+
+  <div class="container">
+    <div class="title" data-lang="ru">Рассчитайте стоимость сайта</div>
+    <div class="title" data-lang="uz" style="display:none;">Sayt narxini hisoblang</div>
+
+    <label data-lang="ru">Тип сайта:</label>
+    <label data-lang="uz" style="display:none;">Sayt turi:</label>
+    <select id="siteType">
+      <option value="300000">Лендинг / Landing - от 300.000</option>
+      <option value="500000">Многостраничный сайт - от 500.000</option>
+      <option value="700000">Интернет-магазин - от 700.000</option>
+      <option value="600000">Портфолио / Блог - от 600.000</option>
+      <option value="400000">Визитка - от 400.000</option>
+    </select>
+
+    <div class="option-group">
+      <label data-lang="ru">Дополнительные услуги:</label>
+      <label data-lang="uz" style="display:none;">Qo‘shimcha xizmatlar:</label>
+
+      <div class="option"><input type="checkbox" value="150000"> <span data-lang="ru">Адаптация под мобильные</span><span data-lang="uz" style="display:none;">Telefonlar uchun moslashuv</span></div>
+      <div class="option"><input type="checkbox" value="200000"> <span data-lang="ru">Дизайн под ваш вкус</span><span data-lang="uz" style="display:none;">Shaxsiy dizayn</span></div>
+      <div class="option"><input type="checkbox" value="100000"> <span data-lang="ru">Подключение домена</span><span data-lang="uz" style="display:none;">Domen ulash</span></div>
+      <div class="option"><input type="checkbox" value="100000"> <span data-lang="ru">SEO оптимизация</span><span data-lang="uz" style="display:none;">SEO optimizatsiya</span></div><div class="option"><input type="checkbox" value="200000"> <span data-lang="ru">Форма связи</span><span data-lang="uz" style="display:none;">Aloqa formasi</span></div>
+      <div class="option"><input type="checkbox" value="250000"> <span data-lang="ru">Каталог товаров</span><span data-lang="uz" style="display:none;">Mahsulotlar katalogi</span></div>
+      <div class="option"><input type="checkbox" value="200000"> <span data-lang="ru">Панель управления</span><span data-lang="uz" style="display:none;">Boshqaruv paneli</span></div>
+    </div>
+
+    <div class="price" id="totalPrice">Общая цена: 0 сум</div>
+
+    <div class="footer-note">
+      <span data-lang="ru">Если у вас есть ещё дополнительные требования — напишите мне. Мы обсудим всё и я создам сайт под ваш вкус!</span>
+      <span data-lang="uz" style="display:none;">Agar sizda qo‘shimcha talablar bo‘lsa — menga yozing. Biz barchasini muhokama qilamiz va siz xohlagan saytni yarataman!</span>
+    </div>
+
+    <div class="guarantee">
+      <span data-lang="ru">Я гарантирую, что ваш сайт будет выглядеть именно так, как вы хотите — современно, профессионально и с душой.</span>
+      <span data-lang="uz" style="display:none;">Men kafolat beraman, sizning saytingiz aynan siz xohlaganingizdek — zamonaviy, professional va yurakdan bo‘ladi.</span>
+    </div>
+  </div>
+
+  <script>
+    const langBtn = document.querySelector('.lang-switch');
+    let currentLang = 'ru';
+
+    function switchLanguage() {
+      currentLang = currentLang === 'ru' ? 'uz' : 'ru';
+      langBtn.textContent = currentLang === 'ru' ? 'uzb' : 'rus';
+
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        const lang = el.getAttribute('data-lang');
+        el.style.display = lang === currentLang ? '' : 'none';
+      });
+    }
+
+    const siteType = document.getElementById('siteType');
+    const checkboxes = document.querySelectorAll('.option input');
+    const totalPrice = document.getElementById('totalPrice');
+
+    function calculatePrice() {
+      let price = parseInt(siteType.value);
+      checkboxes.forEach(cb => {
+        if (cb.checked) price += parseInt(cb.value);
+      });
+      totalPrice.textContent = `Общая цена: ${price.toLocaleString()} сум`;
+      if (currentLang === 'uz') {
+        totalPrice.textContent = `Umumiy narx: ${price.toLocaleString()} so'm`;
+      }
+    }
+
+    siteType.addEventListener('change', calculatePrice);
+    checkboxes.forEach(cb => cb.addEventListener('change', calculatePrice));
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Советы по сайтам</title>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Urbanist', sans-serif;
+    }
+
+    body {
+      background: url('bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .lang-switch, .back-btn {
+      background-color: #0b1f3a;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      margin-bottom: 20px;
+      margin-right: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .lang-switch:hover, .back-btn:hover {
+      background-color: #12325b;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .tip {
+      background-color: rgba(11, 31, 58, 0.8);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-size: 18px;
+    }
+
+    .buttons {
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="buttons">
+    <button class="lang-switch" onclick="switchLanguage()">uzb</button>
+    <button class="back-btn" onclick="goBack()">Назад</button>
+  </div>
+
+  <h1 id="title">Зачем вам сайт?</h1>
+
+  <div id="tips">
+    <div class="tip">Сайт помогает вам быть доступным 24/7 — клиенты смогут узнать о вас в любое время.</div>
+    <div class="tip">Он повышает доверие: у серьёзного бизнеса всегда есть сайт.</div>
+    <div class="tip">Вы можете показать свои услуги, отзывы, портфолио и контакты в одном месте.</div>
+    <div class="tip">Сайт помогает выделиться среди конкурентов — это ваш стиль и лицо в интернете.</div>
+    <div class="tip">Через сайт вы можете получать больше заказов, клиентов и увеличить прибыль.</div>
+    <div class="tip">У вас будет личная ссылка, которую можно отправлять в Instagram, Telegram и т.д.</div>
+    <div class="tip">Я делаю стильные и адаптивные сайты — покажу вам готовые примеры. Давайте обсудим вашу идею!</div>
+  </div>
+
+  <script>
+    const tipsRu = [
+      "Сайт помогает вам быть доступным 24/7 — клиенты смогут узнать о вас в любое время.",
+      "Он повышает доверие: у серьёзного бизнеса всегда есть сайт.",
+      "Вы можете показать свои услуги, отзывы, портфолио и контакты в одном месте.",
+      "Сайт помогает выделиться среди конкурентов — это ваш стиль и лицо в интернете.",
+      "Через сайт вы можете получать больше заказов, клиентов и увеличить прибыль.",
+      "У вас будет личная ссылка, которую можно отправлять в Instagram, Telegram и т.д.",
+      "Я делаю стильные и адаптивные сайты — покажу вам готовые примеры. Давайте обсудим вашу идею!"
+    ];
+
+    const tipsUz = [
+      "Veb-sayt sizni 24/7 mavjud qiladi — mijozlar istalgan vaqtda siz haqingizda bilib olishadi.",
+      "Sayt ishonchni oshiradi: jiddiy biznesda har doim sayt bo‘ladi.",
+      "Xizmatlaringizni, fikrlarni, portfelingizni va kontaktlaringizni bir joyda ko‘rsata olasiz.",
+      "Sayt sizni raqobatchilardan ajratib turadi — bu sizning uslubingiz va yuzingiz.",
+      "Sayt orqali siz ko‘proq buyurtmalar, mijozlar olasiz va daromadingiz oshadi.",
+      "Sizda shaxsiy havola bo‘ladi — uni Instagram, Telegram va boshqalarda ulashishingiz mumkin.",
+      "Men zamonaviy va moslashuvchan saytlar yarataman — tayyor namunalarni ko‘rsataman. Keling, g‘oyangizni muhokama qilaylik!"
+    ];
+
+    let isUzbek = false;
+
+    function switchLanguage() {
+      const button = document.querySelector('.lang-switch');
+      const backBtn = document.querySelector('.back-btn');
+      const title = document.getElementById('title');
+      const tipsDiv = document.getElementById('tips');
+
+      isUzbek = !isUzbek;if (isUzbek) {
+        button.textContent = 'rus';
+        backBtn.textContent = 'Orqaga';
+        title.textContent = "Nega sizga sayt kerak?";
+        tipsDiv.innerHTML = tipsUz.map(tip => `<div class="tip">${tip}</div>`).join('');
+      } else {
+        button.textContent = 'uzb';
+        backBtn.textContent = 'Назад';
+        title.textContent = "Зачем вам сайт?";
+        tipsDiv.innerHTML = tipsRu.map(tip => `<div class="tip">${tip}</div>`).join('');
+      }
+    }
+
+    function goBack() {
+      window.location.href = 'index.html'; // Назад на главную визитку
+    }
+  </script>
+</body>
+</html>
